@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.AMJTOK" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/amjtok_black</item>
+        <item name="android:navigationBarColor">@color/amjtok_black</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/amjtok_accent</item>
+    </style>
+</resources>
