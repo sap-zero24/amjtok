@@ -62,7 +62,7 @@ class FloatingWindowService : Service() {
         val input = EditText(this).apply {
             hint = "الصق رابط TikTok"
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setTextColor(Color.WHITE)
             setHintTextColor(0xFFAAAAAA.toInt())
             setPadding(12, 8, 12, 8)
