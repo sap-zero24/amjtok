@@ -105,7 +105,8 @@ class FloatingWindowService : Service() {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             y = 100
         }
-        // Drag only from the title area so the close control always receives taps.\n        title.setOnTouchListener(object : android.view.View.OnTouchListener {
+        // Drag only from the title area so the close control always receives taps.
+        title.setOnTouchListener(object : android.view.View.OnTouchListener {
             private var startX = 0
             private var startY = 0
             private var touchX = 0f
