@@ -12,7 +12,6 @@ import android.provider.Settings
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -72,8 +71,16 @@ class FloatingWindowService : Service() {
             setPadding(12, 8, 12, 8)
             background = rounded(0xFF252A36.toInt(), 12)
         }
-        val check = Button(this).apply {
-            text = "فحص الرابط"
+        val check = TextView(this).apply {
+            text = "بحث عن الرابط"
+            textSize = 15f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setTextColor(0xFF101116.toInt())
+            background = rounded(0xFFB7A6FF.toInt(), 14)
+            isClickable = true
+            isFocusable = true
+            contentDescription = "بحث عن الرابط"
             setOnClickListener {
                 val valid = LinkTools.isTikTokLink(input.text.toString())
                 Toast.makeText(
