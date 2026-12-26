@@ -50,15 +50,19 @@ class FloatingWindowService : Service() {
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
         }
-        val close = Button(this).apply {
-            text = "×"
-            textSize = 20f
+        val close = TextView(this).apply {
+            text = "✕"
+            textSize = 21f
+            gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            setBackgroundColor(Color.TRANSPARENT)
+            contentDescription = "إغلاق AMJTOK"
+            background = rounded(0xFF343A49.toInt(), 24)
+            isClickable = true
+            isFocusable = true
             setOnClickListener { stopSelf() }
         }
         header.addView(title, LinearLayout.LayoutParams(0, 48, 1f))
-        header.addView(close, LinearLayout.LayoutParams(48, 48))
+        header.addView(close, LinearLayout.LayoutParams(44, 44))
         val input = EditText(this).apply {
             hint = "الصق رابط TikTok"
             textSize = 14f
@@ -94,7 +98,7 @@ class FloatingWindowService : Service() {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             y = 100
         }
-        header.setOnTouchListener(object : android.view.View.OnTouchListener {
+        // Drag only from the title area so the close control always receives taps.\n        title.setOnTouchListener(object : android.view.View.OnTouchListener {
             private var startX = 0
             private var startY = 0
             private var touchX = 0f
